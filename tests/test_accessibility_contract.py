@@ -94,6 +94,14 @@ class AccessibilityContractTests(unittest.TestCase):
         self.assertIn("mobileBtn.focus()", self.script)
         self.assertIn("setMenuOpen(false)", self.script)
 
+    def test_scroll_progress_handles_pages_without_scroll_range_and_overscroll(self):
+        start = self.script.index('window.addEventListener("scroll",()=>{')
+        end = self.script.index("\n});", start)
+        handler = self.script[start:end]
+        self.assertIn("maxScroll > 0", handler)
+        self.assertIn("Math.min(100, Math.max(0,", handler)
+        self.assertIn('progress.style.width = scrolled + "%"', handler)
+
     def test_reduced_motion_and_hidden_menu_state_are_supported(self):
         self.assertIn("@media(prefers-reduced-motion:reduce)", self.html)
         self.assertIn("visibility:hidden", self.html)
