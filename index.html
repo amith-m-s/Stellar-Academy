@@ -638,7 +638,10 @@ window.addEventListener("scroll",()=>{
 header.classList.toggle("scrolled",window.scrollY>20);
 
 const h = document.documentElement;
-const scrolled = (h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+const maxScroll = h.scrollHeight - h.clientHeight;
+const scrolled = maxScroll > 0
+    ? Math.min(100, Math.max(0, (h.scrollTop / maxScroll) * 100))
+    : 0;
 progress.style.width = scrolled + "%";
 });
 
